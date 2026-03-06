@@ -1,0 +1,380 @@
+import React, { useState, useMemo } from 'react';
+import { 
+  ShieldCheck, 
+  FlaskConical, 
+  Activity, 
+  ShoppingCart, 
+  ClipboardList, 
+  AlertTriangle, 
+  Database,
+  Calendar,
+  ChevronRight,
+  Info,
+  ExternalLink,
+  ChevronDown,
+  FileText,
+  Download
+} from 'lucide-react';
+
+const App = () => {
+  const [activePhase, setActivePhase] = useState(0);
+  const [dosage, setDosage] = useState(3); // DS tablets per day
+  const months = 6;
+
+  const phases = [
+    {
+      id: 0,
+      title: "Product Discovery",
+      icon: <ShoppingCart className="w-5 h-5" />,
+      color: "blue",
+      content: {
+        header: "Himalaya Liv.52 Core Info",
+        description: "Initial discovery focused on the origin, ownership, and availability of the product in the Saudi market.",
+        details: [
+          { label: "Company", value: "Himalaya Wellness (India)" },
+          { label: "Ownership", value: "Family-owned; No Saudi ownership" },
+          { label: "KSA Availability", value: "Nahdi Pharmacy, Noon, Amazon.sa" },
+          { label: "Distribution", value: "Multiple e-commerce & local pharmacy channels" },
+          { label: "Official Portal", value: "himalayawellness.sa" }
+        ],
+        takeaway: "Liv.52 is a global herbal supplement widely accessible in KSA through standard commercial channels rather than a single exclusive distributor."
+      }
+    },
+    {
+      id: 1,
+      title: "Data & Summaries",
+      icon: <Database className="w-5 h-5" />,
+      color: "indigo",
+      content: {
+        header: "Information Structuring",
+        description: "Data regarding the product was compiled into structured formats for business and analytical review.",
+        tableData: [
+          ["Category", "Details"],
+          ["Product Type", "Herbal Liver Support"],
+          ["Primary Market", "Global / GCC (Saudi Arabia)"],
+          ["Pricing Visibility", "Public on E-retailers"],
+          ["Export Formats", "Markdown, CSV, Table"]
+        ],
+        takeaway: "Structured data allows for precise tracking of product availability and pricing across different Saudi platforms."
+      }
+    },
+    {
+      id: 2,
+      title: "Myths vs. Reality",
+      icon: <FlaskConical className="w-5 h-5" />,
+      color: "purple",
+      content: {
+        header: "Off-Label Investigation",
+        description: "Analyzing claims regarding recreational use or performance enhancement.",
+        myths: [
+          { myth: "Erectile Benefit", reality: "No evidence; zero effect on libido or testosterone." },
+          { myth: "Recreational Use", reality: "Zero psychoactive properties; purely physiological." },
+          { myth: "Direct Muscle Gain", reality: "No direct tissue-building properties." }
+        ],
+        evidenceLevel: "Low to Zero for sexual/performance claims; High for liver protection.",
+        takeaway: "The relevance of Liv.52 is strictly supportive—protecting the liver from hepatotoxic stress during intense cycles."
+      }
+    },
+    {
+      id: 3,
+      title: "6-Month Plan",
+      icon: <Calendar className="w-5 h-5" />,
+      color: "green",
+      content: {
+        header: "Tissue Building Support Protocol",
+        description: "A phased approach to nutrition and supplementation for long-term progress.",
+        protocol: [
+          { phase: "Months 1-2: Foundation", focus: "Hypertrophy training & Macro setup" },
+          { phase: "Months 3-4: Peak Bulk", focus: "Maximum calorie surplus & liver support focus" },
+          { phase: "Months 5-6: Consolidation", focus: "Strength maintenance & recovery" }
+        ],
+        stack: ["Liv.52 DS", "TUDCA", "Whey Protein", "Creatine Monohydrate"],
+        takeaway: "A 6-month plan requires approximately 540 DS tablets (based on 3 daily) to maintain consistent liver protection."
+      }
+    },
+    {
+      id: 4,
+      title: "Depot Carriers",
+      icon: <AlertTriangle className="w-5 h-5" />,
+      color: "red",
+      content: {
+        header: "Advanced Pharmacology (Castor Oil)",
+        description: "Technical exploration of castor oil as a slow-release depot carrier.",
+        risks: [
+          "Extreme infection risk in non-sterile home environments",
+          "Legal restrictions/illegality of 'homebrewing' in KSA",
+          "High viscosity leads to potential injection site pain/abscess"
+        ],
+        carriers: [
+          { name: "Castor Oil", prop: "Slow release, very viscous (Pharma: Nebido)" },
+          { name: "MCT/Grapeseed", prop: "Common community blends, faster release" }
+        ],
+        takeaway: "While castor oil is pharma-proven for long-acting depots, DIY implementation is dangerously high-risk and discouraged."
+      }
+    },
+    {
+      id: 5,
+      title: "Reflection",
+      icon: <ShieldCheck className="w-5 h-5" />,
+      color: "teal",
+      content: {
+        header: "Final Recommendations",
+        description: "Consolidated advice for safety and efficacy in the Saudi bodybuilding context.",
+        steps: [
+          "Prioritize natural bulking (Sleep, Nutrition, Progressive Overload)",
+          "Use Liv.52 for labeled liver support only",
+          "Conduct regular bloodwork (ALT/AST levels)",
+          "Consult with a physician before any enhanced protocol"
+        ],
+        takeaway: "Success in bodybuilding is driven by training and diet; supplements like Liv.52 provide the safety net for the biological engine."
+      }
+    }
+  ];
+
+  const totalStockpile = useMemo(() => {
+    return dosage * 30 * months;
+  }, [dosage]);
+
+  return (
+    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans pb-12">
+      {/* Header */}
+      <header className="bg-gradient-to-r from-blue-900 to-indigo-900 text-white py-12 px-6 shadow-lg">
+        <div className="max-w-5xl mx-auto">
+          <div className="flex items-center gap-3 mb-4">
+            <ShieldCheck className="w-8 h-8 text-blue-400" />
+            <h1 className="text-3xl font-bold tracking-tight">Liv.52 Building Plan</h1>
+          </div>
+          <p className="text-blue-100 max-w-2xl text-lg leading-relaxed">
+            A comprehensive learning path structured from Saudi-based inquiries (2025–2026) regarding liver health, bodybuilding protocols, and pharmacological carriers.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-2">
+            <span className="px-3 py-1 bg-blue-800/50 rounded-full text-xs border border-blue-700">Jeddah Inquiry</span>
+            <span className="px-3 py-1 bg-blue-800/50 rounded-full text-xs border border-blue-700">Liver Support</span>
+            <span className="px-3 py-1 bg-blue-800/50 rounded-full text-xs border border-blue-700">Safety Awareness</span>
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-5xl mx-auto px-6 -mt-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          
+          {/* Sidebar Navigation */}
+          <nav className="lg:col-span-4 space-y-2">
+            <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+              <div className="p-4 border-bottom bg-slate-50 border-b border-slate-200">
+                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Learning Phases</p>
+              </div>
+              <div className="p-2">
+                {phases.map((phase, index) => (
+                  <button
+                    key={phase.id}
+                    onClick={() => setActivePhase(index)}
+                    className={`w-full flex items-center gap-3 p-3 rounded-lg transition-all ${
+                      activePhase === index 
+                        ? 'bg-blue-50 text-blue-700 shadow-sm ring-1 ring-blue-100' 
+                        : 'text-slate-600 hover:bg-slate-50'
+                    }`}
+                  >
+                    <div className={`${activePhase === index ? 'text-blue-600' : 'text-slate-400'}`}>
+                      {phase.icon}
+                    </div>
+                    <span className="font-medium text-sm text-left">{phase.title}</span>
+                    {activePhase === index && <ChevronRight className="ml-auto w-4 h-4" />}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Quick Stockpile Tool */}
+            <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+              <h3 className="text-sm font-semibold mb-3 flex items-center gap-2">
+                <ClipboardList className="w-4 h-4 text-slate-500" />
+                Stockpile Calculator
+              </h3>
+              <div className="space-y-4">
+                <div>
+                  <label className="text-xs text-slate-500 block mb-1">Daily DS Dosage (Tabs)</label>
+                  <input 
+                    type="range" min="1" max="6" value={dosage} 
+                    onChange={(e) => setDosage(parseInt(e.target.value))}
+                    className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
+                  />
+                  <div className="flex justify-between text-[10px] text-slate-400 mt-1">
+                    <span>1 tab</span>
+                    <span>3 tabs (Typical)</span>
+                    <span>6 tabs</span>
+                  </div>
+                </div>
+                <div className="bg-slate-50 p-3 rounded-lg border border-slate-100">
+                  <div className="text-2xl font-bold text-blue-700">{totalStockpile}</div>
+                  <div className="text-[10px] uppercase text-slate-500 font-semibold tracking-tighter">Total Tabs for 6 Months</div>
+                </div>
+              </div>
+            </div>
+          </nav>
+
+          {/* Main Content Area */}
+          <div className="lg:col-span-8 space-y-6">
+            <section className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-500">
+              <div className={`h-2 w-full bg-${phases[activePhase].color}-500`} />
+              <div className="p-8">
+                <div className="flex items-center justify-between mb-6">
+                  <div className="flex items-center gap-4">
+                    <div className={`p-3 rounded-xl bg-${phases[activePhase].color}-50 flex items-center justify-center text-${phases[activePhase].color}-600`}>
+                      {phases[activePhase].icon}
+                    </div>
+                    <div>
+                      <h2 className="text-2xl font-bold text-slate-800">{phases[activePhase].content.header}</h2>
+                      <p className="text-slate-500 text-sm">Phase {activePhase + 1} of 6</p>
+                    </div>
+                  </div>
+                </div>
+
+                <p className="text-slate-600 mb-8 leading-relaxed">
+                  {phases[activePhase].content.description}
+                </p>
+
+                {/* Conditional Phase Content Rendering */}
+                {activePhase === 0 && (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {phases[0].content.details.map((item, idx) => (
+                      <div key={idx} className="p-4 rounded-xl border border-slate-100 bg-slate-50/50">
+                        <span className="text-xs font-semibold text-slate-400 uppercase block mb-1">{item.label}</span>
+                        <span className="text-slate-700 font-medium">{item.value}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {activePhase === 1 && (
+                  <div className="rounded-xl border border-slate-200 overflow-hidden">
+                    <table className="w-full text-sm">
+                      <thead className="bg-slate-50 border-b border-slate-200">
+                        <tr>
+                          <th className="px-4 py-3 text-left font-semibold text-slate-700">Parameter</th>
+                          <th className="px-4 py-3 text-left font-semibold text-slate-700">Value</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100">
+                        {phases[1].content.tableData.slice(1).map((row, idx) => (
+                          <tr key={idx}>
+                            <td className="px-4 py-3 text-slate-500 font-medium">{row[0]}</td>
+                            <td className="px-4 py-3 text-slate-700">{row[1]}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+
+                {activePhase === 2 && (
+                  <div className="space-y-4">
+                    {phases[2].content.myths.map((item, idx) => (
+                      <div key={idx} className="p-4 rounded-xl border border-slate-100 flex flex-col md:flex-row gap-2 md:gap-6 items-start">
+                        <div className="w-full md:w-32 flex-shrink-0">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-red-100 text-red-600 uppercase mb-1 inline-block">Myth</span>
+                          <p className="text-slate-800 font-bold">{item.myth}</p>
+                        </div>
+                        <div className="flex-grow">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-green-100 text-green-600 uppercase mb-1 inline-block">Reality</span>
+                          <p className="text-slate-600 text-sm italic">{item.reality}</p>
+                        </div>
+                      </div>
+                    ))}
+                    <div className="p-4 bg-purple-50 rounded-xl border border-purple-100 text-purple-700 text-sm">
+                      <span className="font-bold">Evidence Level:</span> {phases[2].content.evidenceLevel}
+                    </div>
+                  </div>
+                )}
+
+                {activePhase === 3 && (
+                  <div className="space-y-6">
+                    <div className="relative pl-6 border-l-2 border-green-200 space-y-6">
+                      {phases[3].content.protocol.map((step, idx) => (
+                        <div key={idx} className="relative">
+                          <div className="absolute -left-[31px] top-0 w-4 h-4 rounded-full bg-green-500 border-2 border-white" />
+                          <h4 className="font-bold text-slate-800">{step.phase}</h4>
+                          <p className="text-slate-600 text-sm">{step.focus}</p>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="pt-4">
+                      <p className="text-xs font-bold text-slate-400 uppercase mb-3">Support Stack</p>
+                      <div className="flex flex-wrap gap-2">
+                        {phases[3].content.stack.map((item, idx) => (
+                          <span key={idx} className="px-3 py-1 bg-slate-100 rounded-lg text-slate-600 text-sm border border-slate-200">{item}</span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {activePhase === 4 && (
+                  <div className="space-y-6">
+                    <div className="p-4 bg-red-50 rounded-xl border border-red-100 border-dashed">
+                      <h4 className="flex items-center gap-2 text-red-700 font-bold text-sm mb-3">
+                        <AlertTriangle className="w-4 h-4" />
+                        Critical Safety Warnings
+                      </h4>
+                      <ul className="space-y-2">
+                        {phases[4].content.risks.map((risk, idx) => (
+                          <li key={idx} className="text-red-600/80 text-sm flex gap-2">
+                            <span>•</span> {risk}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {phases[4].content.carriers.map((c, idx) => (
+                        <div key={idx} className="p-4 rounded-xl border border-slate-100 bg-slate-50">
+                          <span className="text-slate-800 font-bold block mb-1">{c.name}</span>
+                          <p className="text-slate-600 text-xs">{c.prop}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {activePhase === 5 && (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {phases[5].content.steps.map((step, idx) => (
+                      <div key={idx} className="p-4 rounded-xl bg-teal-50/50 border border-teal-100 flex gap-3 items-start">
+                        <div className="mt-1 w-5 h-5 rounded-full bg-teal-500 text-white flex items-center justify-center text-[10px] font-bold flex-shrink-0">
+                          {idx + 1}
+                        </div>
+                        <p className="text-slate-700 text-sm font-medium">{step}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {/* Key Takeaway Banner */}
+                <div className={`mt-8 p-4 bg-${phases[activePhase].color}-50 border-l-4 border-${phases[activePhase].color}-500 rounded-r-lg`}>
+                  <p className={`text-${phases[activePhase].color}-900 text-sm font-medium`}>
+                    <span className="font-bold uppercase text-[10px] block mb-1 opacity-70">Core Takeaway</span>
+                    {phases[activePhase].content.takeaway}
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            {/* Footer Disclaimer */}
+            <div className="bg-slate-200/50 p-6 rounded-2xl border border-slate-200">
+              <div className="flex gap-4 items-start">
+                <Info className="w-5 h-5 text-slate-400 flex-shrink-0" />
+                <div className="text-[11px] leading-relaxed text-slate-500">
+                  <p className="font-bold uppercase mb-1">Education Only Notice</p>
+                  This dashboard is a structured synthesis of product research and pharmacological exploration. It does not constitute medical advice. Injectable substances carry severe legal and health risks, particularly in the Kingdom of Saudi Arabia. Always consult with licensed medical professionals and adhere to local laws.
+                  <p className="mt-2">© 2026 Learning Path Archive • Developed for Saudi Context Research</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+};
+
+export default App;
+
